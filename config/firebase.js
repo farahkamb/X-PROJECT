@@ -1,18 +1,22 @@
 ﻿import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
-
+import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 // TODO: Replace with your Firebase config from Firebase Console
 const firebaseConfig = {
-  apiKey: "AIzaSyCq6KlkD9K6eb6nf28nJoj5JByYdebd9o0",
-  authDomain: "agrifleet-bfb9a.firebaseapp.com",
-  projectId: "agrifleet-bfb9a",
-  storageBucket: "agrifleet-bfb9a.firebasestorage.app",
-  messagingSenderId: "653676360222",
-  appId: "1:653676360222:web:8bbbfd023bcc634c96b40f"
+  apiKey: "AIzaSyC3zDF7WkryCbsOLmDjfpx0fPhHEJvcVog",
+  authDomain: "x-project-dev-e5a2f.firebaseapp.com",
+  projectId: "x-project-dev-e5a2f",
+  storageBucket: "x-project-dev-e5a2f.firebasestorage.app",
+  messagingSenderId: "44358168387",
+  appId: "1:44358168387:web:a726ce51393a26100649f6",
+  measurementId: "G-FXWHQJL09N"
 };
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
-export const auth = getAuth(app);
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 export default app;
+console.log('🔥 Firestore:', typeof getFirestore);

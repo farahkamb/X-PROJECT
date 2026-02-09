@@ -16,7 +16,10 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.agrifleet.mobile"
+      "bundleIdentifier": "com.agrifleet.mobile",
+      "config": {
+        "googleMapsApiKey": "AIzaSyBxaQ2tdnYDkVKqmU7OoaSfGotGEsc4tMA"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -27,7 +30,12 @@
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
-      ]
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBxaQ2tdnYDkVKqmU7OoaSfGotGEsc4tMA"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -36,6 +44,14 @@
       "expo-router",
       "expo-font"
     ],
-    "scheme": "agrifleet"
+    "scheme": "agrifleet",
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "56809fe9-8198-4bc0-9304-8415e6c843ea"
+      }
+    }
   }
 }
